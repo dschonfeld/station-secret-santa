@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+config.json
+cache.json
+history.csv
+hotspot.json
+*.now
+hotspot.on
+hotspot.off
+*.tmp
+preview/
+splash.bin

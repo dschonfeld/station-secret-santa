@@ -1,0 +1,13 @@
+[Unit]
+Description=Station Secret Santa - ecran OLED
+After=santa-splash.service
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/station-secret-santa
+ExecStart=/usr/bin/python3 /home/pi/station-secret-santa/station.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

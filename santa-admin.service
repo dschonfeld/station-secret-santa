@@ -1,0 +1,20 @@
+[Unit]
+Description=Station Secret Santa - interface d'administration HDMI
+After=systemd-user-sessions.service network.target
+Conflicts=getty@tty1.service
+
+[Service]
+User=root
+WorkingDirectory=/home/pi/station-secret-santa/admin
+ExecStart=/usr/bin/python3 /home/pi/station-secret-santa/admin/hdmi_watch.py
+Environment=SDL_VIDEODRIVER=kmsdrm
+Environment=HOME=/root
+TTYPath=/dev/tty1
+StandardInput=tty
+StandardOutput=journal
+StandardError=journal
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

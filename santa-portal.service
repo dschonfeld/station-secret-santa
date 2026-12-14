@@ -1,0 +1,14 @@
+[Unit]
+Description=Station Secret Santa - point d'acces wifi de secours et page de configuration
+After=NetworkManager.service
+Wants=NetworkManager.service
+
+[Service]
+User=root
+WorkingDirectory=/home/pi/station-secret-santa
+ExecStart=/usr/bin/python3 /home/pi/station-secret-santa/wifi_portal.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

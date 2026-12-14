@@ -1,0 +1,15 @@
+[Unit]
+Description=Station Secret Santa - ecran de demarrage
+DefaultDependencies=no
+After=systemd-modules-load.service
+Before=santa-station.service
+ConditionPathExists=/home/pi/station-secret-santa/splash.bin
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=pi
+ExecStart=/usr/bin/python3 -S -E /home/pi/station-secret-santa/boot_splash.py
+
+[Install]
+WantedBy=sysinit.target
